@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上傳檔案的純文字內容</title>
+    <style>
+        body {
+            font-family: monospace; /* 使用等寬字體，方便閱讀程式碼 */
+            white-space: pre-wrap; /* 保持原始的換行和空白 */
+            word-wrap: break-word; /* 長單字會自動換行 */
+            background-color: #f4f4f4;
+            color: #333;
+            padding: 20px;
+        }
+        pre {
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            padding: 15px;
+            overflow-x: auto; /* 允許橫向滾動來顯示超長行 */
+        }
+    </style>
+</head>
+<body>
+
+<h1>「資訊期末報告程式碼」：</h1>
+
+<pre>
+&lt;!DOCTYPE html&gt; // // 宣告：這是一個網頁文件，讓瀏覽器知道怎麼讀取它
+&lt;html lang=&quot;zh-TW&quot;&gt; // // 設定語言是繁體中文，給搜索引擎看
+&lt;head&gt; // // 這裡放網頁的設定資料，不會直接顯示出來
+    &lt;meta charset=&quot;UTF-8&quot;&gt; // // 設定文字編碼，確保中文顯示出來不會變成亂碼
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt; // // 讓網頁能適應手機大小，方便瀏覽
+    &lt;title&gt;物理難題計算機&lt;/title&gt; // // 這是網頁標籤上顯示的名稱
+    &lt;style&gt; // // 開始寫網頁的「服裝和化妝」規則 (CSS 樣式)
+        /* V8.4 - 圓角與流暢體驗主題變數 */
+        :root { // // 這裡定義了網頁中會用到的所有顏色代號，方便之後統一換色
+            --primary-color: #00aaff;
+ // // 主要的藍色，用來強調重點
+            --secondary-color: #1abc9c;
+ // // 次要的綠色，用來標示結果
+            --background-color: #20232a;
+ // // 整個應用程式的深灰藍背景色
+            --card-background: #2c3e50;
+ // // 資訊方塊的深藍背景色
+            --text-color: #ecf0f1;
+ // // 一般文字的淺色顏色
+            --mascot-color: #00bcd4;
+ // // 核心功能和光暈的青色 (吉祥物色)
+            --glow-color: #84ffff;
+ // // 特別亮的青色，用來做閃爍效果
+            --input-bg: #34495e;
+ // // 輸入欄位區的背景色
+        }
+
+        body { // // 針對網頁的主要內容 (Body) 設定樣式
+            font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+ // // 設定字體，使用微軟正黑體或相似字體
+            background: var(--background-color);
+ // // 網頁底色使用我們設定的深灰藍
+            margin: 0;
+ // // 移除瀏覽器預設的邊緣空白
+            display: flex;
+ // // 啟用彈性佈局，方便排版
+            justify-content: center;
+ // // 把所有內容都水平放在中間
+            color: var(--text-color);
+ // // 預設文字顏色是淺色
+        }
+        .container { // // 這是放所有主要內容的「盒子」
+            max-width: 900px;
+ // // 這個盒子最大只能寬 900 像素
+            width: 100%;
+ // // 但如果螢幕小於 900px 就佔滿
+            margin: 20px;
+ // // 在上下留點邊距
+            background: var(--card-background);
+ // // 使用深藍色當作盒子背景
+            padding: 30px;
+ // // 盒子內部內容和邊緣留 30 像素空間
+            border-radius: 12px;
+ // // 讓盒子的邊角圓潤一點 (12px)
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+ // // 增加一點陰影，看起來像是浮起來
+        }
+        h1 { // // 主要標題的樣式設定
+            color: var(--primary-color);
+ // // 標題文字用主要藍色
+            text-align: center;
+ // // 標題文字放中間
+            border-bottom: 3px solid var(--primary-color);
+ // // 標題下方畫一條藍色粗線
+            padding-bottom: 10px;
+ // // 標題和線條之間留一點空間
+        }
+        h2 { color: var(--mascot-color);
+ } // // 次級標題使用青色，比較醒目
+        
+        /* 選單按鈕 - 量子齒輪風格 (圓角化) */
+        .selection-grid { display: grid;
+ gap: 15px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } // // 將選單按鈕以網格方式排列，會自動調整大小
+        .selection-button { // // 每個選單按鈕的樣式
+            padding: 15px;
+ background: var(--input-bg); // // 內邊距和背景色
+            text-align: center; font-weight: bold;
+ cursor: pointer; transition: 0.3s; // // 文字加粗，滑鼠指標變手型，設定動畫時間
+            color: var(--text-color);
+ // // 文字顏色
+            border: 1px solid #4a637a;
+ // // 增加一個細邊框
+            border-radius: 8px;
+ /* 🌟 圓角化 */ // // 讓按鈕的邊角圓滑一點
+        }
+        .selection-button:hover { // // 當滑鼠移到按鈕上方時的變化
+            background: var(--mascot-color);
+ // // 背景變成青色
+            color: #1a1a1a;
+ // // 文字變成深色
+            transform: translateY(-2px);
+ // // 按鈕往上跳 2 像素，增加互動感
+            box-shadow: 0 0 15px var(--glow-color);
+ // // 加上閃亮的青色光暈
+        }
+
+        /* 輸入群組風格 (圓角化) */
+        .input-group { // // 每個輸入欄位和標籤的容器樣式
+            margin-bottom: 12px;
+ display: flex; align-items: center; // // 底部留白，使用彈性佈局讓標籤和輸入框對齊
+            background: var(--input-bg);
+ // // 容器背景色
+            padding: 10px; 
+            border-radius: 8px;
+ /* 🌟 圓角化 */ // // 讓輸入群組的邊角圓滑
+            border: 1px solid var(--mascot-color);
+ // // 加上青色邊框
+        }
+        .input-group label { width: 120px;
+ font-weight: 600; color: var(--text-color); } // // 標籤文字固定寬度、加粗
+        .input-group input { // // 輸入框本身的樣式
+            flex-grow: 1;
+ padding: 8px; // // 佔滿剩下的所有空間，內邊距
+            border: 1px solid var(--primary-color);
+ // // 邊框用主要藍色
+            border-radius: 4px;
+ // // 輸入框的邊角也圓滑一點
+            background: var(--card-background);
+ // // 背景使用深藍色
+            color: var(--text-color);
+ // // 輸入的文字顏色
+        }
+
+        /* 公式工具按鈕 (圓角化) */
+        .formula-tools { border: 1px dashed var(--mascot-color);
+ background: var(--input-bg); } // // 公式工具區塊，用虛線框起來
+        .tool-btn { // // 公式模板和運算子快捷鍵的按鈕樣式
+            border: 1px solid var(--primary-color);
+ background: var(--card-background); color: var(--primary-color); 
+            border-radius: 6px; /* 🌟 圓角化 */ // // 這些小按鈕也要圓角
+        }
+        .tool-btn:hover { background: var(--primary-color);
+ color: var(--text-color); } // // 滑鼠懸停時反轉顏色
+        .template-label { color: var(--text-color);
+ } // // 模板標籤的文字顏色
+        
+        /* 動畫和結果區域 */
+        #trajectory-chart { border: 2px solid var(--primary-color);
+ background: #333; } // // 畫布(圖表)的邊框和背景
+        #animation-status { color: var(--mascot-color);
+ } // // 動畫狀態文字使用青色
+        
+        .results { // // 計算結果的顯示框樣式
+            background: var(--secondary-color);
+ // // 使用次要綠色當背景
+            padding: 15px; border-radius: 8px; margin-top: 20px;
+ font-weight: bold; 
+            color: #1a1a1a; // // 為了在綠色背景上看得清楚，文字用深色
+        }
+        .details pre { // // 計算詳情區塊的樣式
+            background: var(--background-color);
+ color: var(--text-color); 
+            border: 1px solid #4a637a; 
+        }
+        
+        /* 通用動作按鈕 (圓角化) */
+        button.action-btn { // // 所有重要的「行動」按鈕
+            padding: 12px 24px;
+ cursor: pointer; 
+            border-radius: 10px; /* 🌟 圓角加大 */ // // 讓主要按鈕的圓角更明顯
+            border: none;
+ background: var(--primary-color); color: white; font-weight: bold; 
+            transition: all 0.2s ease-in-out;
+ // // 設定按鈕動畫過渡時間
+            box-shadow: 0 0 5px var(--primary-color);
+ // // 預設帶有藍色微光
+        }
+        button.action-btn:hover { // // 滑鼠移到重要按鈕上方時的變化
+            background: var(--mascot-color);
+ // // 背景變為青色
+            box-shadow: 0 0 15px var(--glow-color), 0 0 5px var(--mascot-color) inset;
+ // // 閃爍更強烈的青色光暈
+        }
+        
+        #calc-view button:first-child { // // 專門針對計算頁面的第一個按鈕 (返回鈕)
+            background: #6c757d;
+ color: white; 
+            border-radius: 10px; /* 確保返回鈕也是圓角 */ // // 確保返回鈕也是圓角
+        }
+        
+        /* --- 首頁/載入動畫 CSS --- */
+        #start-screen { // // 程式啟動的歡迎畫面
+            position: fixed;
+ top: 0; left: 0; width: 100%; height: 100%; // // 固定在畫面上，佔滿整個螢幕
+            background: radial-gradient(circle at 50% 50%, #1a3a4a, #0a1f2a);
+ // // 使用從中間向外擴散的漸變背景
+            color: white; 
+            display: flex; flex-direction: column;
+ justify-content: center; align-items: center; // // 內容垂直和水平都居中
+            z-index: 3000;
+ opacity: 1; transition: opacity 0.5s ease-out; // // 設定它在最上層，初始是完全顯示
+            text-align: center;
+ overflow: hidden; // // 隱藏多餘的內容
+        }
+        
+        /* 量子軌道元素 */
+        .quantum-orbit { // // 創造兩個圓形邊框當作量子軌道
+            position: absolute;
+ top: 50%; left: 50%; width: 250px; height: 250px;
+            border: 2px solid rgba(0, 188, 212, 0.4); 
+            border-radius: 50%; transform: translate(-50%, -50%);
+ z-index: 10; 
+            pointer-events: none; // // **核心修復**：設定它不接受滑鼠點擊，這樣才不會擋住按鈕
+        }
+        #orbit-1 { animation: spin 15s linear infinite;
+ } // // 第一個軌道慢慢旋轉
+        #orbit-2 { // // 第二個軌道更大，顏色有點不同
+            width: 350px;
+ height: 350px; border-color: rgba(255, 165, 0, 0.3); 
+            animation: spin-reverse 18s linear infinite; transform: translate(-50%, -50%) rotate(45deg);
+ // // 反向旋轉，並傾斜 45 度
+        }
+        .quantum-orbit::before { // // 在軌道上加上一個發光的小點，模擬電子
+            content: '';
+ position: absolute; top: -10px; left: 50%;
+            transform: translateX(-50%); width: 15px; height: 15px;
+            background: var(--glow-color); border-radius: 50%;
+ box-shadow: 0 0 20px var(--glow-color);
+        }
+        
+        /* 軌道動畫關鍵影格 */
+        @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg);
+ } } // // 定義讓軌道旋轉一圈的動作
+        @keyframes spin-reverse { to { transform: translate(-50%, -50%) rotate(-315deg);
+ } } // // 定義讓軌道反向旋轉的動作
+
+        #start-screen h1 { // // 歡迎畫面上的大標題
+            font-size: 2.5em;
+ color: var(--glow-color); 
+            border-bottom-color: var(--mascot-color);
+            z-index: 20;
+            text-shadow: 0 0 10px rgba(132, 255, 255, 0.8), // // 讓標題文字自帶青色光暈
+                         0 0 20px rgba(132, 255, 255, 0.4);
+ }
+
+        /* 載入動畫 (修復與優化) */
+        #loading-animation { // // 正在載入的畫面
+            position: fixed;
+ top: 0; left: 0; width: 100%; height: 100%; // // 固定在畫面上，佔滿整個螢幕
+            background: var(--card-background);
+ color: white; 
+            display: none; // // 初始狀態是隱藏的
+            flex-direction: column;
+ justify-content: center; align-items: center; // // 內容居中
+            z-index: 2000;
+ opacity: 0; transition: opacity 0.5s ease-in-out; // // 載入畫面也設定淡入淡出效果
+        }
+        .quantum-gear { // // 量子齒輪的動畫圖案
+            width: 100px;
+ height: 100px; margin: 30px auto; border-radius: 50%; position: relative;
+            border: 8px solid rgba(255, 255, 255, 0.2);
+ // // 齒輪的邊框
+            border-top-color: var(--mascot-color);
+ // // 頂部邊框使用青色，製造轉動視覺
+            animation: spin-loader 1.5s linear infinite;
+ // // 讓齒輪不停旋轉
+        }
+        .quantum-gear::before { // // 齒輪中心的脈衝光點
+            content: '';
+ position: absolute; top: 50%; left: 50%;
+            width: 15px; height: 15px; border-radius: 50%;
+            background: var(--glow-color); 
+            animation: pulse 1.5s ease-in-out infinite alternate;
+ // // 讓光點規律地閃爍和放大
+        }
+        
+        #loading-animation p {
+             text-shadow: 0 0 5px var(--glow-color);
+ // // 讓載入中的文字也發光
+        }
+
+        @keyframes spin-loader { to { transform: rotate(360deg);
+ } } // // 定義齒輪轉一圈的動畫
+        @keyframes pulse { // // 定義光點脈衝動畫
+            0% { transform: translate(-50%, -50%) scale(1);
+ box-shadow: 0 0 5px var(--glow-color); }
+            100% { transform: translate(-50%, -50%) scale(1.3);
+ box-shadow: 0 0 20px var(--glow-color); }
+        }
+        
+        .footer { // // 網頁最下面的版權資訊區塊
+            margin-top: 30px;
+ text-align: center; font-size: 0.85em;
+            color: #6c757d;
+        }
+        #start-screen .footer { color: #ccc;
+ z-index: 20; } // // 啟動畫面的版權資訊
+        
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt; // // 網頁實際內容開始
+
+&lt;div id=&quot;start-screen&quot;&gt; // // 這是啟動畫面的大容器
+    &lt;div class=&quot;quantum-orbit&quot; id=&quot;orbit-1&quot;&gt;&lt;/div&gt; // // 第一個裝飾軌道
+    &lt;div class=&quot;quantum-orbit&quot; id=&quot;orbit-2&quot;&gt;&lt;/div&gt; // // 第二個裝飾軌道
+
+    &lt;h1 style=&quot;border-bottom-color: var(--mascot-color);&quot;&gt;物理難題計算機&lt;/h1&gt; // // 標題文字
+    &lt;p style=&quot;font-size: 1.2em; margin: 20px;&quot;&gt;歡迎來到解題大師的工作室&lt;/p&gt; // // 歡迎詞
+    &lt;button class=&quot;action-btn&quot; id=&quot;start-button&quot; onclick=&quot;handleStartButtonClick()&quot;&gt;進入物理的世界&lt;/button&gt; // // 啟動按鈕，按下去會執行 `handleStartButtonClick` 函數
+    
+    &lt;div class=&quot;footer&quot;&gt;
+        &lt;hr&gt;
+        &lt;p&gt;制作者: 
+ 卓妍蓁、陳湘婷、林柏丞、陳奕成&lt;/p&gt;
+        &lt;p&gt;&amp;copy; 2025 版權所有 &amp;reg; 盜版必究 |
+ 智慧物理模擬器&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div id=&quot;loading-animation&quot; style=&quot;display: none; opacity: 0;&quot;&gt; // // 這是載入中的畫面
+    &lt;div class=&quot;loader-content&quot;&gt;
+        &lt;div class=&quot;quantum-gear&quot;&gt;&lt;/div&gt; // // 顯示旋轉的齒輪圖案
+        &lt;p style=&quot;font-size: 1.2em; font-weight: bold;&quot;&gt;正在載入頂級計算模組...&lt;/p&gt; // // 載入提示文字
+        &lt;p style=&quot;font-size: 0.9em; color: #aaa;&quot;&gt;預計載入時間：4 秒&lt;/p&gt; // // 提示等待時間
+    &lt;/div&gt;
+&lt;/div&gt;
+
+
+&lt;div id=&quot;main-app&quot; style=&quot;display: none; opacity: 0;&quot;&gt; // // 這是應用程式真正的主畫面
+    &lt;div class=&quot;container&quot;&gt;
+        &lt;h1&gt;智慧物理模擬器&lt;/h1&gt;
+        
+       
+ &lt;div id=&quot;main-menu&quot; class=&quot;view&quot;&gt; // // 主選單畫面
+            &lt;div class=&quot;selection-grid&quot;&gt;
+                &lt;div class=&quot;selection-button&quot; onclick=&quot;loadCalc('incline_L')&quot;&gt;斜坡：下滑距離 (L)&lt;/div&gt; // // 點擊按鈕載入斜坡計算L
+                &lt;div class=&quot;selection-button&quot; onclick=&quot;loadCalc('incline_t')&quot;&gt;斜坡：所需時間 (t)&lt;/div&gt; // // 點擊按鈕載入斜坡計算t
+                &lt;div class=&quot;selection-button&quot; onclick=&quot;loadCalc('proj_R')&quot;&gt;斜拋：計算射程 R, H, T&lt;/div&gt; // // 點擊按鈕載入斜拋計算R
+             
+    &lt;div class=&quot;selection-button&quot; onclick=&quot;loadCalc('proj_t')&quot;&gt;斜拋：瞬時狀態 (t)&lt;/div&gt; // // 點擊按鈕載入斜拋計算瞬時狀態
+                &lt;div class=&quot;selection-button&quot; onclick=&quot;showView('symbolic-view')&quot;&gt;🧪 智慧自定義公式&lt;/div&gt; // // 點擊按鈕切換到公式頁面
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div id=&quot;symbolic-view&quot; class=&quot;view&quot; style=&quot;display:none;&quot;&gt; // // 自定義公式頁面，預設隱藏
+            &lt;button class=&quot;action-btn&quot; onclick=&quot;showView('main-menu')&quot; style=&quot;background:#6c757d;&quot;&gt;← 返回&lt;/button&gt; // // 返回主選單的按鈕
+            &lt;h2&gt;🧪 智慧公式運算&lt;/h2&gt;
+   
+          
+            &lt;div class=&quot;formula-tools&quot;&gt; // // 公式工具列
+                &lt;span class=&quot;template-label&quot;&gt;常用公式模板：&lt;/span&gt;
+                &lt;button class=&quot;tool-btn&quot; onclick=&quot;setFormula('m * a')&quot;&gt;F = m*a&lt;/button&gt; // // 點擊插入公式 F=ma
+                &lt;button class=&quot;tool-btn&quot; onclick=&quot;setFormula('G * m1 * m2 / (r**2)')&quot;&gt;萬有引力&lt;/button&gt; // // 點擊插入萬有引力公式
+     
+            &lt;button class=&quot;tool-btn&quot; onclick=&quot;setFormula('0.5 * k * (x**2)')&quot;&gt;彈性位能&lt;/button&gt; // // 點擊插入彈性位能公式
+                &lt;button class=&quot;tool-btn&quot; onclick=&quot;setFormula('Math.sqrt(2 * g * h)')&quot;&gt;自由落體速度&lt;/button&gt; // // 點擊插入自由落體速度公式
+                &lt;button class=&quot;tool-btn&quot; onclick=&quot;setFormula('P * V / (n * R * T)')&quot;&gt;理想氣體(nRT)&lt;/button&gt; // // 點擊插入理想氣體公式
+                &lt;hr style=&quot;border:0;
+ border-top:1px solid #eee;&quot;&gt;
+                &lt;span class=&quot;template-label&quot;&gt;運算子快捷鍵：&lt;/span&gt;
+                &lt;button class=&quot;tool-btn&quot; onclick=&quot;insertOp('**2')&quot;&gt;x²&lt;/button&gt; // // 點擊插入平方
+                &lt;button class=&quot;tool-btn&quot; onclick=&quot;insertOp('Math.sqrt()')&quot;&gt;√x&lt;/button&gt; // // 點擊插入開根號
+                &lt;button class=&quot;tool-btn&quot; onclick=&quot;insertOp('Math.sin()')&quot;&gt;sin&lt;/button&gt; // // 點擊插入正弦
+                &lt;button class=&quot;tool-btn&quot; 
+ onclick=&quot;insertOp('Math.cos()')&quot;&gt;cos&lt;/button&gt; // // 點擊插入餘弦
+                &lt;button class=&quot;tool-btn&quot; onclick=&quot;insertOp('*')&quot;&gt;×&lt;/button&gt; // // 點擊插入乘號
+            &lt;/div&gt;
+
+            &lt;div class=&quot;input-group&quot;&gt;
+                &lt;label&gt;公式編輯:&lt;/label&gt;
+                &lt;input type=&quot;text&quot; id=&quot;sym-formula&quot; value=&quot;v0*t + 0.5*a*t**2&quot; oninput=&quot;autoDetectVars()&quot;&gt; // // 公式輸入框，每輸入一個字就自動偵測變數
+          
+    &lt;/div&gt;
+            
+            &lt;div id=&quot;sym-vars-container&quot;&gt; // // 變數輸入框的總容器
+                &lt;span class=&quot;template-label&quot;&gt;偵測到變數 (請輸入數值):&lt;/span&gt;
+                &lt;div id=&quot;dynamic-vars&quot;&gt;&lt;/div&gt; // // 這裡會自動產生變數輸入框
+            &lt;/div&gt;
+
+            &lt;button class=&quot;action-btn&quot; onclick=&quot;runSym()&quot; style=&quot;margin-top:10px;
+ background:var(--secondary-color);&quot;&gt;立即計算&lt;/button&gt; // // 按下執行計算的按鈕
+            
+            &lt;div id=&quot;sym-res&quot; class=&quot;results&quot; style=&quot;display:none;&quot;&gt;&lt;/div&gt; // // 顯示計算結果
+            &lt;div id=&quot;sym-details&quot; class=&quot;details&quot; style=&quot;margin-top:10px;&quot;&gt;&lt;/div&gt; // // 顯示計算過程詳情
+        &lt;/div&gt;
+
+        &lt;div id=&quot;calc-view&quot; class=&quot;view&quot; style=&quot;display:none;&quot;&gt; // // 內建物理計算頁面，預設隱藏
+            &lt;button class=&quot;action-btn&quot; onclick=&quot;showView('main-menu');
+ stopAnim();&quot; style=&quot;background:#6c757d;&quot;&gt;← 返回&lt;/button&gt; // // 返回主選單，並停止動畫
+            &lt;h2 id=&quot;calc-title&quot;&gt;&lt;/h2&gt; // // 顯示當前計算的標題
+            &lt;div id=&quot;inputs-area&quot;&gt;&lt;/div&gt; // // 這裡會動態產生計算所需的輸入欄位
+            &lt;button class=&quot;action-btn&quot; id=&quot;run-btn&quot; style=&quot;margin-top:10px;&quot;&gt;執行模擬&lt;/button&gt; // // 執行計算與模擬的按鈕
+            &lt;div id=&quot;results-area&quot; class=&quot;results&quot; style=&quot;display:none;&quot;&gt;&lt;/div&gt; // // 顯示內建計算的結果
+            &lt;div id=&quot;animation-box&quot; style=&quot;display:none;&quot;&gt; // // 放置動畫圖表的容器
+          
+        &lt;div id=&quot;animation-status&quot;&gt;&lt;/div&gt; // // 顯示動畫進度文字
+                &lt;canvas id=&quot;trajectory-chart&quot; width=&quot;800&quot; height=&quot;400&quot;&gt;&lt;/canvas&gt; // // 畫布，用來畫軌跡圖
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;footer&quot; style=&quot;color:var(--text-color);&quot;&gt;
+            &lt;hr&gt;
+            &lt;p&gt;功能選單已載入完成。&lt;/p&gt;
+        &lt;/div&gt;
+
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt; // 
+ // 這裡開始是網頁的「大腦」部分 (JavaScript 程式碼)
+    const g = 9.8; // // 設定重力加速度 g 的數值 (9.8 m/s²)
+    let animTimer = null; // // 宣告一個變數，用來控制動畫的計時器
+    const LOADING_DURATION = 4000;
+ // // 設定載入動畫要跑 4000 毫秒 (4 秒)
+
+    // --- 載入動畫與啟動邏輯 ---
+    function handleStartButtonClick() { // // 處理使用者按下「進入物理的世界」這個按鈕時要做的所有事情
+        const startScreen = document.getElementById('start-screen');
+ // // 找到啟動畫面
+        const loadingAnim = document.getElementById('loading-animation');
+ // // 找到載入畫面
+        const mainApp = document.getElementById('main-app');
+ // // 找到主程式畫面
+        
+        const startButton = document.getElementById('start-button');
+ // // 找到剛才按下的按鈕
+        startButton.disabled = true;
+ // // 按下後就把按鈕鎖住，避免重複點擊
+        startButton.style.boxShadow = '0 0 30px #00aaff';
+ // // 讓按鈕閃一下藍光，提供回饋
+        
+        startScreen.style.opacity = '0';
+ // // 讓啟動畫面開始變透明 (準備淡出)
+        
+        setTimeout(() =&gt; { // // 等待 500 毫秒 (淡出時間)
+            startScreen.style.display = 'none'; // // 讓啟動畫面消失不佔空間
+
+            loadingAnim.style.display = 'flex'; // // 顯示載入畫面
+            setTimeout(() =&gt; { loadingAnim.style.opacity = '1'; }, 10); // // 讓載入畫面立刻開始淡入
+
+            setTimeout(() =&gt; { // // 
+ 等待載入持續時間 (4 秒) 跑完
+                loadingAnim.style.opacity = '0'; // // 讓載入畫面開始淡出
+                
+                setTimeout(() =&gt; { // // 再等 500 毫秒 (淡出時間)
+                    loadingAnim.style.display = 'none'; // // 讓載入畫面消失
+
+           
+          mainApp.style.display = 'block'; // // 顯示主程式畫面
+                    setTimeout(() =&gt; { main...
+</pre>
+
+</body>
+</html>
